@@ -554,7 +554,7 @@ function bindLoginForm(form, twofa) {
       });
       if (j.requires_2fa) return loginView('', true);
       if (j.error === 'allowlist') {
-        setLoginErr(form, 'Cet e-mail n’est pas sur la liste Docs (compte admin Paul).');
+        setLoginErr(form, 'Cet e-mail n’est pas sur la liste Docs.');
         return;
       }
       if (j.error === 'rate') {
@@ -667,7 +667,7 @@ async function viewDash() {
   const d = await api('/api/dashboard');
   const count = (id) => d.byCol.find((x) => x.column_id === id)?.c || 0;
   app.innerHTML = shell(`
-    <p class="lead">${esc(d.subtitle || `Cockpit de ${me?.email || 'Paul'} — un seul endroit pour l’état, les tâches, les docs et les PDF.`)}</p>
+    <p class="lead">${esc(d.subtitle || `Cockpit${me?.email ? ` de ${me.email}` : ''} — un seul endroit pour l’état, les tâches, les docs et les PDF.`)}</p>
     <div class="grid">
       <div class="card tap" data-go="kanban"><b>${count('todo')}</b><span>À faire</span></div>
       <div class="card tap" data-go="kanban"><b>${count('doing')}</b><span>En cours</span></div>
